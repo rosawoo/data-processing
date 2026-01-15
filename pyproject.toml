@@ -1,0 +1,58 @@
+[project]
+name = "data-processing"
+version = "0.1.0"
+description = "Backend system for multi-source data relationships"
+requires-python = ">=3.11"
+dependencies = [
+    # Core data processing (optimized for large datasets)
+    "polars>=1.0.0",          # Fast DataFrame library, better than pandas for large data
+    "duckdb>=1.0.0",          # In-process SQL analytics, handles larger-than-memory
+    "pyarrow>=15.0.0",        # Parquet/Arrow support
+
+    # Traditional DataFrame (for compatibility)
+    "pandas>=2.2.0",
+
+    # File format support
+    "openpyxl>=3.1.0",        # Excel reading
+    "xlsxwriter>=3.2.0",      # Excel writing
+    "fastparquet>=2024.2.0",  # Alternative parquet engine
+
+    # Record matching / fuzzy matching
+    "rapidfuzz>=3.6.0",       # Fast fuzzy string matching
+    "recordlinkage>=0.16",    # Record linkage toolkit
+    "jellyfish>=1.0.0",       # Phonetic algorithms
+
+    # Data validation
+    "pydantic>=2.6.0",        # Data validation and schemas
+    "pandera>=0.18.0",        # DataFrame validation
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.66.0",           # Progress bars
+    "rich>=13.7.0",           # Pretty printing/tables
+    "loguru>=0.7.0",          # Better logging
+
+    # HTTP/API (if needed for data sources)
+    "httpx>=0.27.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "ipykernel>=6.29.0",
+    "jupyter>=1.0.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

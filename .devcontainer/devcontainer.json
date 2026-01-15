@@ -1,0 +1,40 @@
+{
+  "name": "Data Processing",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.datawrangler",
+        "ms-python.debugpy",
+        "charliermarsh.ruff",
+        "mechatroner.rainbow-csv",
+        "RandomFractalsInc.vscode-data-preview",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+        "mtxr.sqltools-driver-sqlite",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.analysis.typeCheckingMode": "basic",
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        }
+      }
+    }
+  },
+  "postCreateCommand": "pip install --upgrade pip && pip install pandas numpy scipy matplotlib seaborn jupyter ipykernel scikit-learn polars duckdb pyarrow fastparquet sqlalchemy psycopg2-binary requests httpx beautifulsoup4 lxml pydantic python-dotenv tqdm rich pytest pytest-cov openpyxl xlsxwriter boto3 google-cloud-storage",
+  "remoteUser": "vscode"
+}
